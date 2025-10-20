@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>அல்-ஹிக்மா முஸ்லிம் மகா வித்தியாலயம் - ஆசிரியர் தகவல்</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Nirmala UI', 'Utsaah', 'Latha', sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4CAF50;
+            position: relative;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+            margin: 0;
+        }
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #4CAF50, transparent);
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+        .btn {
+            padding: 10px 18px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 3px 5px rgba(0,0,0,0.1);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+        }
+        .btn i {
+            font-size: 16px;
+        }
+        #exportExcel {
+            background: linear-gradient(135deg, #2196F3, #0b7dda);
+        }
+        #exportExcel:hover {
+            background: linear-gradient(135deg, #0b7dda, #2196F3);
+        }
+        #addNew {
+            background: linear-gradient(135deg, #FF9800, #e68900);
+        }
+        #addNew:hover {
+            background: linear-gradient(135deg, #e68900, #FF9800);
+        }
+        .search-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        #searchInput {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            width: 250px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        #searchBtn {
+            background: linear-gradient(135deg, #9C27B0, #7b1fa2);
+        }
+        #searchBtn:hover {
+            background: linear-gradient(135deg, #7b1fa2, #9C27B0);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 12px 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+        th {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            position: sticky;
+            top: 0;
+            font-weight: 600;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:nth-child(odd) {
+            background-color: white;
+        }
+        tr:hover {
+            background-color: #e9f7fe;
+            transform: scale(1.002);
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            transition: border 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        .action-buttons button {
+            padding: 6px 12px;
+            font-size: 13px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .edit-btn {
+            background: linear-gradient(135deg, #FF9800, #e68900);
+            color: white;
+        }
+        .edit-btn:hover {
+            background: linear-gradient(135deg, #e68900, #FF9800);
+            transform: translateY(-1px);
+        }
+        .delete-btn {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #d32f2f, #f44336);
+            transform: translateY(-1px);
+        }
+        .save-btn {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        .cancel-btn {
+            background: linear-gradient(135deg, #9e9e9e, #757575);
+            color: white;
+        }
+        .form-container {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .form-title {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ccc;
+        }
+        .form-title i {
+            color: #4CAF50;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #495057;
+        }
+        .nic-input {
+            letter-spacing: 2px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+        .serial-cell {
+            font-weight: bold;
+            color: #2c3e50;
+            background-color: #f1f8e9 !important;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            flex: 1;
+            min-width: 180px;
+            border-top: 4px solid #4CAF50;
+        }
+        .stat-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .password-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .password-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            width: 400px;
+            max-width: 90%;
+        }
+        .password-content h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            text-align: center;
+        }
+        .password-content input {
+            margin: 15px 0;
+        }
+        .password-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            th, td {
+                padding: 8px 5px;
+                font-size: 12px;
+            }
+            .controls {
+                flex-direction: column;
+            }
+            .search-container {
+                width: 100%;
+            }
+            #searchInput {
+                width: 100%;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-school"></i> தி/ கிண்/ அல் - ஹிக்மா முஸ்லிம் மகா வித்தியாலயம்</h1>
+            <p>ஆசிரியர் தகவல் மேலாண்மை அமைப்பு</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-label">மொத்த ஆசிரியர்கள்</div>
+                <div class="stat-value" id="totalTeachers">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">ஆண் ஆசிரியர்கள்</div>
+                <div class="stat-value" id="maleTeachers">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">பெண் ஆசிரியர்கள்</div>
+                <div class="stat-value" id="femaleTeachers">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">பட்டதாரி ஆசிரியர்கள்</div>
+                <div class="stat-value" id="degreeTeachers">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">உயர்தர (A/L) ஆசிரியர்கள்</div>
+                <div class="stat-value" id="alTeachers">0</div>
+            </div>
+        </div>
+        
+        <div class="form-container">
+            <h2 class="form-title"><i class="fas fa-user-plus"></i> புதிய ஆசிரியர் சேர்க்க</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="initialName">முதலெழுத்துடன் பெயர்</label>
+                    <input type="text" id="initialName" placeholder="எ. அருண்குமார்">
+                </div>
+                <div class="form-group">
+                    <label for="fullName">முழுப்பெயர்</label>
+                    <input type="text" id="fullName" placeholder="அருண்குமார் சிவகுமார்">
+                </div>
+                <div class="form-group">
+                    <label for="gender">பாலினம்</label>
+                    <select id="gender">
+                        <option value="">தேர்ந்தெடுக்கவும்</option>
+                        <option value="ஆண்">ஆண்</option>
+                        <option value="பெண்">பெண்</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="nic">NIC</label>
+                    <input type="text" id="nic" maxlength="12" class="nic-input" placeholder="861234567V">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dob">பிறந்த தேதி</label>
+                    <input type="date" id="dob">
+                </div>
+                <div class="form-group">
+                    <label for="address">முகவரி</label>
+                    <input type="text" id="address" placeholder="45, கந்தர்வ கார்டன், யாழ்ப்பாணம்">
+                </div>
+                <div class="form-group">
+                    <label for="education">கல்வித் தகமை</label>
+                    <select id="education">
+                        <option value="">தேர்ந்தெடுக்கவும்</option>
+                        <option value="GCE (O/L)">GCE (O/L)</option>
+                        <option value="GCE (A/L)">GCE (A/L)</option>
+                        <option value="Degree">Degree</option>
+                        <option value="முதுகலை">முதுகலை</option>
+                        <option value="டிப்ளமோ">டிப்ளமோ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="currentGrade">தற்போதைய தரம்</label>
+                    <select id="currentGrade">
+                        <option value="">தேர்ந்தெடுக்கவும்</option>
+                        <option value="3-11">3-11</option>
+                        <option value="3-1">3-1</option>
+                        <option value="2-11">2-11</option>
+                        <option value="2-1">2-1</option>
+                        <option value="1">1</option>
+                        <option value="SLPS">SLPS</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="professionalQual">தொழில் தகைமை</label>
+                    <select id="professionalQual">
+                        <option value="">தேர்ந்தெடுக்கவும்</option>
+                        <option value="B.Ed">B.Ed</option>
+                        <option value="M.Ed">M.Ed</option>
+                        <option value="PhD">PhD</option>
+                        <option value="டிப்ளமோ">டிப்ளமோ</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="appointmentDate">நியமனத் திகதி</label>
+                    <input type="date" id="appointmentDate">
+                </div>
+                <div class="form-group">
+                    <label for="dutyDate">கடமையேற்ற திகதி</label>
+                    <input type="date" id="dutyDate">
+                </div>
+                <div class="form-group">
+                    <label for="permanentAddress">நிரந்தர முகவரி</label>
+                    <input type="text" id="permanentAddress" placeholder="45, கந்தர்வ கார்டன், யாழ்ப்பாணம்">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">தொலைபேசி இலக்கம்</label>
+                    <input type="text" id="phone" maxlength="10" placeholder="0771234567">
+                </div>
+            </div>
+            
+            <button id="addTeacher" class="btn"><i class="fas fa-save"></i> ஆசிரியர் சேர்க்க</button>
+        </div>
+        
+        <div class="controls">
+            <div style="display: flex; gap: 15px;">
+                <button id="addNew" class="btn"><i class="fas fa-plus-circle"></i> புதிய ஆசிரியர்</button>
+                <button id="exportExcel" class="btn"><i class="fas fa-file-excel"></i> Excel-ஆக வெளியீடு</button>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="ஆசிரியரை தேடு...">
+                <button id="searchBtn" class="btn"><i class="fas fa-search"></i> தேடு</button>
+            </div>
+        </div>
+        
+        <div style="overflow-x: auto; border: 2px solid #4CAF50; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <table id="teacherTable">
+                <thead>
+                    <tr>
+                        <th width="50">இல</th>
+                        <th>முதலெழுத்துடன் பெயர்</th>
+                        <th>முழுப்பெயர்</th>
+                        <th width="80">பாலினம்</th>
+                        <th width="130">NIC</th>
+                        <th width="80">வயது</th>
+                        <th>முகவரி</th>
+                        <th>கல்வித் தகமை</th>
+                        <th>தற்போதைய தரம்</th>
+                        <th>தொழில் தகைமை</th>
+                        <th>நியமனத் திகதி</th>
+                        <th>கடமையேற்ற திகதி</th>
+                        <th>சேவைக்காலம் (ஆண்டுகள்)</th>
+                        <th>நிரந்தர முகவரி</th>
+                        <th>தொலைபேசி இலக்கம்</th>
+                        <th width="140">செயல்கள்</th>
+                    </tr>
+                </thead>
+                <tbody id="teacherTableBody">
+                    <!-- ஆசிரியர் தகவல்கள் இங்கே JavaScript மூலம் சேர்க்கப்படும் -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="footer">
+            <p>அல்-ஹிக்மா முஸ்லிம் மகா வித்தியாலயம் | ஆசிரியர் தகவல் மேலாண்மை அமைப்பு © 2023</p>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="password-modal" id="passwordModal">
+        <div class="password-content">
+            <h3><i class="fas fa-lock"></i> கடவுச்சொல் உள்ளிடவும்</h3>
+            <input type="password" id="passwordInput" placeholder="கடவுச்சொல்" style="width: 100%;">
+            <div class="password-buttons">
+                <button id="confirmPassword" class="btn" style="background: #4CAF50;">உறுதிப்படுத்து</button>
+                <button id="cancelPassword" class="btn" style="background: #f44336;">ரத்து செய்</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // மாதிரி தரவு
+        let teachers = [
+            {
+                id: 1,
+                initialName: "எ. அருண்குமார்",
+                fullName: "அருண்குமார் சிவகுமார்",
+                gender: "ஆண்",
+                nic: "861234567V",
+                dob: "1985-05-15",
+                address: "45, கந்தர்வ கார்டன், யாழ்ப்பாணம்",
+                education: "Degree",
+                currentGrade: "3-11",
+                professionalQual: "B.Ed",
+                appointmentDate: "2015-06-01",
+                dutyDate: "2015-06-15",
+                permanentAddress: "45, கந்தர்வ கார்டன், யாழ்ப்பாணம்",
+                phone: "0771234567"
+            },
+            {
+                id: 2,
+                initialName: "க. கௌசல்யா",
+                fullName: "கௌசல்யா தேவி",
+                gender: "பெண்",
+                nic: "789012345V",
+                dob: "1990-08-22",
+                address: "123, தெற்கு வீதி, கொழும்பு",
+                education: "முதுகலை",
+                currentGrade: "2-11",
+                professionalQual: "M.Ed",
+                appointmentDate: "2018-03-10",
+                dutyDate: "2018-04-01",
+                permanentAddress: "123, தெற்கு வீதி, கொழும்பு",
+                phone: "0719876543"
+            },
+            {
+                id: 3,
+                initialName: "ம. சரவணன்",
+                fullName: "சரவணன் பாலசுந்தரம்",
+                gender: "ஆண்",
+                nic: "751234567V",
+                dob: "1978-12-10",
+                address: "78, வடக்கு வீதி, யாழ்ப்பாணம்",
+                education: "GCE (A/L)",
+                currentGrade: "1",
+                professionalQual: "PhD",
+                appointmentDate: "2010-01-15",
+                dutyDate: "2010-02-01",
+                permanentAddress: "78, வடக்கு வீதி, யாழ்ப்பாணம்",
+                phone: "0765432198"
+            }
+        ];
+
+        let editMode = false;
+        let currentEditId = null;
+        let currentAction = null; // 'edit' or 'delete'
+        const EDIT_PASSWORD = "123@";
+        const DELETE_PASSWORD = "123@";
+
+        // DOM உறுப்புகள்
+        const teacherTableBody = document.getElementById('teacherTableBody');
+        const addTeacherBtn = document.getElementById('addTeacher');
+        const addNewBtn = document.getElementById('addNew');
+        const exportExcelBtn = document.getElementById('exportExcel');
+        const searchBtn = document.getElementById('searchBtn');
+        const totalTeachersEl = document.getElementById('totalTeachers');
+        const maleTeachersEl = document.getElementById('maleTeachers');
+        const femaleTeachersEl = document.getElementById('femaleTeachers');
+        const degreeTeachersEl = document.getElementById('degreeTeachers');
+        const alTeachersEl = document.getElementById('alTeachers');
+        const passwordModal = document.getElementById('passwordModal');
+        const passwordInput = document.getElementById('passwordInput');
+        const confirmPasswordBtn = document.getElementById('confirmPassword');
+        const cancelPasswordBtn = document.getElementById('cancelPassword');
+
+        // ஆரம்ப தரவை ஏற்றுதல்
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTeacherTable();
+            updateStats();
+        });
+
+        // ஆசிரியர் சேர்க்க/புதுப்பிக்க
+        addTeacherBtn.addEventListener('click', function() {
+            if (validateForm()) {
+                if (editMode) {
+                    // Edit requires password
+                    currentAction = 'edit';
+                    showPasswordModal();
+                } else {
+                    addTeacher();
+                }
+            }
+        });
+
+        // புதிய ஆசிரியர் படிவம்
+        addNewBtn.addEventListener('click', function() {
+            resetForm();
+        });
+
+        // Excel வெளியீடு
+        exportExcelBtn.addEventListener('click', function() {
+            exportToExcel();
+        });
+
+        // தேடுதல்
+        searchBtn.addEventListener('click', function() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm) {
+                const filteredTeachers = teachers.filter(teacher => 
+                    teacher.initialName.toLowerCase().includes(searchTerm) ||
+                    teacher.fullName.toLowerCase().includes(searchTerm) ||
+                    teacher.nic.toLowerCase().includes(searchTerm)
+                );
+                renderTeacherTable(filteredTeachers);
+            } else {
+                renderTeacherTable();
+            }
+        });
+
+        // Password Modal Events
+        confirmPasswordBtn.addEventListener('click', function() {
+            const password = passwordInput.value;
+            if (currentAction === 'edit' && password === EDIT_PASSWORD) {
+                updateTeacher();
+                hidePasswordModal();
+            } else if (currentAction === 'delete' && password === DELETE_PASSWORD) {
+                deleteTeacherConfirmed();
+                hidePasswordModal();
+            } else {
+                alert('தவறான கடவுச்சொல்!');
+                passwordInput.value = '';
+            }
+        });
+
+        cancelPasswordBtn.addEventListener('click', function() {
+            hidePasswordModal();
+        });
+
+        // Show password modal
+        function showPasswordModal() {
+            passwordModal.style.display = 'flex';
+            passwordInput.value = '';
+            passwordInput.focus();
+        }
+
+        // Hide password modal
+        function hidePasswordModal() {
+            passwordModal.style.display = 'none';
+            currentAction = null;
+        }
+
+        // படிவத்தை மீட்டமைக்க
+        function resetForm() {
+            document.getElementById('initialName').value = '';
+            document.getElementById('fullName').value = '';
+            document.getElementById('gender').value = '';
+            document.getElementById('nic').value = '';
+            document.getElementById('dob').value = '';
+            document.getElementById('address').value = '';
+            document.getElementById('education').value = '';
+            document.getElementById('currentGrade').value = '';
+            document.getElementById('professionalQual').value = '';
+            document.getElementById('appointmentDate').value = '';
+            document.getElementById('dutyDate').value = '';
+            document.getElementById('permanentAddress').value = '';
+            document.getElementById('phone').value = '';
+            
+            editMode = false;
+            currentEditId = null;
+            addTeacherBtn.innerHTML = '<i class="fas fa-save"></i> ஆசிரியர் சேர்க்க';
+            document.querySelector('.form-title').innerHTML = '<i class="fas fa-user-plus"></i> புதிய ஆசிரியர் சேர்க்க';
+        }
+
+        // படிவத்தை சரிபார்க்க
+        function validateForm() {
+            const initialName = document.getElementById('initialName').value;
+            const fullName = document.getElementById('fullName').value;
+            const gender = document.getElementById('gender').value;
+            const nic = document.getElementById('nic').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (!initialName || !fullName || !gender || !nic) {
+                alert('முதலெழுத்துடன் பெயர், முழுப்பெயர், பாலினம் மற்றும் NIC ஆகியவை கட்டாயம்');
+                return false;
+            }
+            
+            if (phone && phone.length !== 10) {
+                alert('தொலைபேசி எண் 10 இலக்கங்களாக இருக்க வேண்டும்');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // ஆசிரியர் சேர்க்க
+        function addTeacher() {
+            const teacher = {
+                id: teachers.length > 0 ? Math.max(...teachers.map(t => t.id)) + 1 : 1,
+                initialName: document.getElementById('initialName').value,
+                fullName: document.getElementById('fullName').value,
+                gender: document.getElementById('gender').value,
+                nic: document.getElementById('nic').value,
+                dob: document.getElementById('dob').value,
+                address: document.getElementById('address').value,
+                education: document.getElementById('education').value,
+                currentGrade: document.getElementById('currentGrade').value,
+                professionalQual: document.getElementById('professionalQual').value,
+                appointmentDate: document.getElementById('appointmentDate').value,
+                dutyDate: document.getElementById('dutyDate').value,
+                permanentAddress: document.getElementById('permanentAddress').value,
+                phone: document.getElementById('phone').value
+            };
+            
+            teachers.push(teacher);
+            renderTeacherTable();
+            updateStats();
+            resetForm();
+            alert('ஆசிரியர் வெற்றிகரமாக சேர்க்கப்பட்டார்');
+        }
+
+        // ஆசிரியர் புதுப்பிக்க
+        function updateTeacher() {
+            const index = teachers.findIndex(teacher => teacher.id === currentEditId);
+            if (index !== -1) {
+                teachers[index] = {
+                    id: currentEditId,
+                    initialName: document.getElementById('initialName').value,
+                    fullName: document.getElementById('fullName').value,
+                    gender: document.getElementById('gender').value,
+                    nic: document.getElementById('nic').value,
+                    dob: document.getElementById('dob').value,
+                    address: document.getElementById('address').value,
+                    education: document.getElementById('education').value,
+                    currentGrade: document.getElementById('currentGrade').value,
+                    professionalQual: document.getElementById('professionalQual').value,
+                    appointmentDate: document.getElementById('appointmentDate').value,
+                    dutyDate: document.getElementById('dutyDate').value,
+                    permanentAddress: document.getElementById('permanentAddress').value,
+                    phone: document.getElementById('phone').value
+                };
+                
+                renderTeacherTable();
+                updateStats();
+                resetForm();
+                alert('ஆசிரியர் விவரங்கள் புதுப்பிக்கப்பட்டன');
+            }
+        }
+
+        // ஆசிரியர் தகவல் அட்டவணையை காட்டு
+        function renderTeacherTable(data = teachers) {
+            teacherTableBody.innerHTML = '';
+            
+            data.forEach((teacher, index) => {
+                const serviceYears = calculateServiceYears(teacher.dutyDate);
+                const age = calculateAge(teacher.dob);
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="serial-cell">${index + 1}</td>
+                    <td>${teacher.initialName}</td>
+                    <td>${teacher.fullName}</td>
+                    <td>${teacher.gender}</td>
+                    <td><span style="font-family: monospace; font-weight: bold; letter-spacing: 1px;">${teacher.nic}</span></td>
+                    <td>${age}</td>
+                    <td>${teacher.address}</td>
+                    <td>${teacher.education}</td>
+                    <td>${teacher.currentGrade}</td>
+                    <td>${teacher.professionalQual}</td>
+                    <td>${formatDate(teacher.appointmentDate)}</td>
+                    <td>${formatDate(teacher.dutyDate)}</td>
+                    <td>${serviceYears}</td>
+                    <td>${teacher.permanentAddress}</td>
+                    <td>${teacher.phone}</td>
+                    <td class="action-buttons">
+                        <button class="edit-btn" onclick="editTeacher(${teacher.id})"><i class="fas fa-edit"></i> திருத்து</button>
+                        <button class="delete-btn" onclick="deleteTeacher(${teacher.id})"><i class="fas fa-trash"></i> நீக்கு</button>
+                    </td>
+                `;
+                teacherTableBody.appendChild(row);
+            });
+        }
+
+        // புள்ளிவிவரங்களை புதுப்பிக்க
+        function updateStats() {
+            totalTeachersEl.textContent = teachers.length;
+            
+            const maleTeachers = teachers.filter(teacher => teacher.gender === 'ஆண்').length;
+            maleTeachersEl.textContent = maleTeachers;
+            
+            const femaleTeachers = teachers.filter(teacher => teacher.gender === 'பெண்').length;
+            femaleTeachersEl.textContent = femaleTeachers;
+            
+            const degreeTeachers = teachers.filter(teacher => 
+                teacher.education === 'Degree' || 
+                teacher.professionalQual === 'B.Ed' || 
+                teacher.professionalQual === 'M.Ed' || 
+                teacher.professionalQual === 'PhD'
+            ).length;
+            degreeTeachersEl.textContent = degreeTeachers;
+            
+            const alTeachers = teachers.filter(teacher => 
+                teacher.education === 'GCE (A/L)'
+            ).length;
+            alTeachersEl.textContent = alTeachers;
+        }
+
+        // ஆசிரியர் திருத்தம்
+        window.editTeacher = function(id) {
+            const teacher = teachers.find(t => t.id === id);
+            if (teacher) {
+                document.getElementById('initialName').value = teacher.initialName;
+                document.getElementById('fullName').value = teacher.fullName;
+                document.getElementById('gender').value = teacher.gender;
+                document.getElementById('nic').value = teacher.nic;
+                document.getElementById('dob').value = teacher.dob;
+                document.getElementById('address').value = teacher.address;
+                document.getElementById('education').value = teacher.education;
+                document.getElementById('currentGrade').value = teacher.currentGrade;
+                document.getElementById('professionalQual').value = teacher.professionalQual;
+                document.getElementById('appointmentDate').value = teacher.appointmentDate;
+                document.getElementById('dutyDate').value = teacher.dutyDate;
+                document.getElementById('permanentAddress').value = teacher.permanentAddress;
+                document.getElementById('phone').value = teacher.phone;
+                
+                editMode = true;
+                currentEditId = id;
+                addTeacherBtn.innerHTML = '<i class="fas fa-sync-alt"></i> புதுப்பிக்க';
+                document.querySelector('.form-title').innerHTML = '<i class="fas fa-user-edit"></i> ஆசிரியர் தகவலை திருத்து';
+                
+                // படிவத்திற்கு ஸ்க்ரோல் செய்ய
+                document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+            }
+        };
+
+        // ஆசிரியர் நீக்கம்
+        window.deleteTeacher = function(id) {
+            currentAction = 'delete';
+            currentEditId = id;
+            showPasswordModal();
+        };
+
+        // Confirm teacher deletion after password verification
+        function deleteTeacherConfirmed() {
+            if (confirm('இந்த ஆசிரியரை நிச்சயமாக நீக்க விரும்புகிறீர்களா?')) {
+                teachers = teachers.filter(teacher => teacher.id !== currentEditId);
+                renderTeacherTable();
+                updateStats();
+                alert('ஆசிரியர் நீக்கப்பட்டார்');
+            }
+        }
+
+        // சேவை காலம் கணக்கிடு
+        function calculateServiceYears(dutyDate) {
+            if (!dutyDate) return 0;
+            
+            const startDate = new Date(dutyDate);
+            const currentDate = new Date();
+            
+            let years = currentDate.getFullYear() - startDate.getFullYear();
+            const monthDiff = currentDate.getMonth() - startDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && currentDate.getDate() < startDate.getDate())) {
+                years--;
+            }
+            
+            return years > 0 ? years : 0;
+        }
+
+        // வயது கணக்கிடு
+        function calculateAge(dob) {
+            if (!dob) return '-';
+            
+            const birthDate = new Date(dob);
+            const currentDate = new Date();
+            
+            let age = currentDate.getFullYear() - birthDate.getFullYear();
+            const monthDiff = currentDate.getMonth() - birthDate.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && currentDate.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            
+            return age > 0 ? age : '-';
+        }
+
+        // தேதியை வடிவமைக்க
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            
+            const date = new Date(dateString);
+            return date.toLocaleDateString('ta-IN');
+        }
+
+        // Excel-ஆக வெளியீடு
+        function exportToExcel() {
+            // எளிய CSV வடிவத்தில் ஏற்றுமதி செய்கிறோம்
+            let csvContent = "data:text/csv;charset=utf-8,\uFEFF";
+            
+            // தலைப்புகள்
+            const headers = [
+                'இல', 
+                'முதலெழுத்துடன் பெயர்', 
+                'முழுப்பெயர்',
+                'பாலினம்',
+                'NIC', 
+                'வயது',
+                'முகவரி', 
+                'கல்வித் தகமை', 
+                'தற்போதைய தரம்', 
+                'தொழில் தகைமை', 
+                'நியமனத் திகதி', 
+                'கடமையேற்ற திகதி', 
+                'சேவைக்காலம் (ஆண்டுகள்)', 
+                'நிரந்தர முகவரி', 
+                'தொலைபேசி இலக்கம்'
+            ];
+            csvContent += headers.join(',') + '\r\n';
+            
+            // தரவுகள்
+            teachers.forEach((teacher, index) => {
+                const serviceYears = calculateServiceYears(teacher.dutyDate);
+                const age = calculateAge(teacher.dob);
+                const row = [
+                    index + 1,
+                    `"${teacher.initialName}"`,
+                    `"${teacher.fullName}"`,
+                    teacher.gender,
+                    teacher.nic,
+                    age,
+                    `"${teacher.address}"`,
+                    teacher.education,
+                    teacher.currentGrade,
+                    teacher.professionalQual,
+                    formatDate(teacher.appointmentDate),
+                    formatDate(teacher.dutyDate),
+                    serviceYears,
+                    `"${teacher.permanentAddress}"`,
+                    teacher.phone
+                ];
+                csvContent += row.join(',') + '\r\n';
+            });
+            
+            // பதிவிறக்கம்
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "அல்-ஹிக்மா_ஆசிரியர்_தகவல்.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
